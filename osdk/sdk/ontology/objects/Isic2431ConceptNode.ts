@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic2431SchemeEntry } from './Isic2431SchemeEntry.js';
+import type { Isic2431CrosswalkEdge } from './Isic2431CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MoldTooling {
+export namespace Isic2431ConceptNode {
   export type PropertyKeys =
-    | 'batchId'
-    | 'cavityCount'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRetired'
-    | 'lastInspectionDate'
-    | 'moldId'
-    | 'moldType'
-    | 'pourCount'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly productionBatches: $SingleLinkAccessor<ProductionBatch>;
+    readonly crosswalkEdges: Isic2431CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2431SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CavityCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cavityCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +91,33 @@ export namespace MoldTooling {
     /**
      *   property status: active
      *
-     *   display name: 'IsRetired'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isRetired: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MoldId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly moldId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MoldType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly moldType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PourCount'
+     *   display name: 'SchemeEntryId'
      */
-    readonly pourCount: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace MoldTooling {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MoldTooling, MoldTooling.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2431ConceptNode, Isic2431ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MoldTooling.Props = keyof MoldTooling.Props,
-  > = $Osdk.Instance<MoldTooling, OPTIONS, K>;
+    K extends keyof Isic2431ConceptNode.Props = keyof Isic2431ConceptNode.Props,
+  > = $Osdk.Instance<Isic2431ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MoldTooling.Props = keyof MoldTooling.Props,
+    K extends keyof Isic2431ConceptNode.Props = keyof Isic2431ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MoldTooling extends $ObjectTypeDefinition {
+export interface Isic2431ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MoldTooling';
-  primaryKeyApiName: 'moldId';
+  apiName: 'Isic2431ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MoldTooling.ObjectSet;
-    props: MoldTooling.Props;
-    linksType: MoldTooling.Links;
-    strictProps: MoldTooling.StrictProps;
-    requiredProps: 'moldId';
-    apiName: 'MoldTooling';
-    description: 'A sand or permanent mold used in the pouring stage of the casting process, tracked through its service life.';
-    displayName: 'Mold Tooling';
+    objectSet: Isic2431ConceptNode.ObjectSet;
+    props: Isic2431ConceptNode.Props;
+    linksType: Isic2431ConceptNode.Links;
+    strictProps: Isic2431ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic2431ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-2431 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +169,43 @@ export interface MoldTooling extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      productionBatches: $ObjectMetadata.Link<ProductionBatch, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic2431CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2431SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'moldId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalLabel'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CavityCount'
+       *   display name: 'CanonicalTargetId'
        */
-      cavityCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +233,33 @@ export interface MoldTooling extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRetired'
+       *   display name: 'HierarchyDepth'
        */
-      isRetired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MoldId'
+       *   display name: 'ParentConceptCode'
        */
-      moldId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MoldType'
+       *   display name: 'RepositoryAnchorId'
        */
-      moldType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PourCount'
+       *   display name: 'SchemeEntryId'
        */
-      pourCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface MoldTooling extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MoldTooling';
+    rid: 'ri.Isic2431ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'moldId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MoldTooling = {
+export const Isic2431ConceptNode = {
   type: 'object',
-  apiName: 'MoldTooling',
+  apiName: 'Isic2431ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'moldId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MoldTooling',
+    rid: 'ri.Isic2431ConceptNode',
   },
-} satisfies MoldTooling & { internalDoNotUseMetadata: { rid: string } } as MoldTooling;
+} satisfies Isic2431ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic2431ConceptNode;

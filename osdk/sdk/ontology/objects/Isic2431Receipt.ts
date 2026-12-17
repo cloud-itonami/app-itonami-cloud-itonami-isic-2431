@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic2431SchemeEntry } from './Isic2431SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FurnaceMaintenanceRecord {
+export namespace Isic2431Receipt {
   export type PropertyKeys =
-    | 'completedDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'furnaceType'
     | 'governanceStatus'
-    | 'isUrgent'
-    | 'maintenanceId'
-    | 'scheduledDate'
-    | 'technicianNotes'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly affectedBatches: ProductionBatch.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2431SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +64,45 @@ export namespace FurnaceMaintenanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FurnaceType'
-     */
-    readonly furnaceType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsUrgent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isUrgent: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceId'
+     *   display name: 'ReceiptId'
      */
-    readonly maintenanceId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TechnicianNotes'
+     *   display name: 'RootCid'
      */
-    readonly technicianNotes: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace FurnaceMaintenanceRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FurnaceMaintenanceRecord, FurnaceMaintenanceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2431Receipt, Isic2431Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FurnaceMaintenanceRecord.Props = keyof FurnaceMaintenanceRecord.Props,
-  > = $Osdk.Instance<FurnaceMaintenanceRecord, OPTIONS, K>;
+    K extends keyof Isic2431Receipt.Props = keyof Isic2431Receipt.Props,
+  > = $Osdk.Instance<Isic2431Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FurnaceMaintenanceRecord.Props = keyof FurnaceMaintenanceRecord.Props,
+    K extends keyof Isic2431Receipt.Props = keyof Isic2431Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FurnaceMaintenanceRecord extends $ObjectTypeDefinition {
+export interface Isic2431Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FurnaceMaintenanceRecord';
-  primaryKeyApiName: 'maintenanceId';
+  apiName: 'Isic2431Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FurnaceMaintenanceRecord.ObjectSet;
-    props: FurnaceMaintenanceRecord.Props;
-    linksType: FurnaceMaintenanceRecord.Links;
-    strictProps: FurnaceMaintenanceRecord.StrictProps;
-    requiredProps: 'maintenanceId';
-    apiName: 'FurnaceMaintenanceRecord';
-    description: 'Scheduled or completed maintenance event for a melting furnace, cupola, electric-arc, or induction unit.';
-    displayName: 'Furnace Maintenance Record';
+    objectSet: Isic2431Receipt.ObjectSet;
+    props: Isic2431Receipt.Props;
+    linksType: Isic2431Receipt.Links;
+    strictProps: Isic2431Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2431Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2431.';
+    displayName: 'ISIC-2431 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface FurnaceMaintenanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedBatches: $ObjectMetadata.Link<ProductionBatch, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2431SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'maintenanceId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedDate'
+       *   display name: 'CanonicalTargetId'
        */
-      completedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +199,45 @@ export interface FurnaceMaintenanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FurnaceType'
-       */
-      furnaceType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUrgent'
+       *   display name: 'OntologyVerificationState'
        */
-      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceId'
+       *   display name: 'ReceiptId'
        */
-      maintenanceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TechnicianNotes'
+       *   display name: 'RootCid'
        */
-      technicianNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface FurnaceMaintenanceRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FurnaceMaintenanceRecord';
+    rid: 'ri.Isic2431Receipt';
     status: 'ACTIVE';
-    titleProperty: 'maintenanceId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FurnaceMaintenanceRecord = {
+export const Isic2431Receipt = {
   type: 'object',
-  apiName: 'FurnaceMaintenanceRecord',
+  apiName: 'Isic2431Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'maintenanceId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FurnaceMaintenanceRecord',
+    rid: 'ri.Isic2431Receipt',
   },
-} satisfies FurnaceMaintenanceRecord & { internalDoNotUseMetadata: { rid: string } } as FurnaceMaintenanceRecord;
+} satisfies Isic2431Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2431Receipt;
